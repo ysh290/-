@@ -1,0 +1,81 @@
+<view class="page">
+  <!-- <view class="header">
+    <view class="title">成长数据AI分析仪</view>
+    <view class="subtitle">AI整合瞬间、勋章与成绩，生成可视化成长曲线与个性化报告</view>
+  </view> -->
+
+  <!-- 学生选择 -->
+  <view class="student-selector">
+    <picker mode="selector" range="{{students}}" range-key="name" bindchange="onStudentChange" value="{{selectedStudentIndex}}">
+      <view class="picker-input">
+        <text class="picker-text">选择学生：{{students[selectedStudentIndex].name}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 成长曲线图 -->
+  <view class="chart-card">
+    <view class="chart-title">成长趋势曲线</view>
+    <canvas type="2d" id="growthCanvas" canvas-id="growthCanvas" class="growth-canvas" bindtouchstart="onChartTouch"></canvas>
+    <view wx:if="{{selectedDataPoint}}" class="data-tooltip">
+      <view class="tooltip-title">{{selectedDataPoint.month}}</view>
+      <view class="tooltip-value">成长指数: {{selectedDataPoint.value}}</view>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-grid">
+    <view class="stat-item">
+      <view class="stat-value">{{growthStats.totalMoments}}</view>
+      <view class="stat-label">成长瞬间</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-value">{{growthStats.totalBadges}}</view>
+      <view class="stat-label">获得勋章</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-value">{{growthStats.avgScore}}</view>
+      <view class="stat-label">平均成绩</view>
+    </view>
+    <view class="stat-item">
+      <view class="stat-value">{{growthStats.growthRate}}%</view>
+      <view class="stat-label">成长率</view>
+    </view>
+  </view>
+
+  <!-- 月度报告 -->
+  <view class="report-card">
+    <view class="report-title">本月成长报告</view>
+    <view class="report-content">
+      <view class="report-section">
+        <view class="section-title">📈 学习表现</view>
+        <view class="section-content">{{monthlyReport.learning}}</view>
+      </view>
+      <view class="report-section">
+        <view class="section-title">🤝 团队协作</view>
+        <view class="section-content">{{monthlyReport.teamwork}}</view>
+      </view>
+      <view class="report-section">
+        <view class="section-title">💡 创新思维</view>
+        <view class="section-content">{{monthlyReport.innovation}}</view>
+      </view>
+      <view class="report-section">
+        <view class="section-title">🎯 建议与目标</view>
+        <view class="section-content">{{monthlyReport.suggestions}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 详细分析 -->
+  <view class="analysis-card">
+    <view class="analysis-title">AI深度分析</view>
+    <block wx:for="{{analysisData}}" wx:key="category">
+      <view class="analysis-item">
+        <view class="analysis-category">{{item.category}}</view>
+        <view class="analysis-score">{{item.score}}分</view>
+        <view class="analysis-desc">{{item.description}}</view>
+      </view>
+    </block>
+  </view>
+</view>

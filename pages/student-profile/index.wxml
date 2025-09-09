@@ -1,0 +1,204 @@
+<!--student-profile/index.wxml-->
+<view class="page">
+  <!-- 学生基本信息 -->
+  <view class="student-header">
+    <view class="student-avatar">
+      <image wx:if="{{studentInfo && studentInfo.avatar}}" class="avatar-img" src="{{studentInfo.avatar}}" mode="aspectFill"></image>
+      <view wx:else class="avatar-placeholder">👤</view>
+    </view>
+    <view class="student-info">
+      <view class="student-name">{{studentInfo ? studentInfo.name : '未知'}}</view>
+      <view class="student-details">
+        <text class="detail-item">{{studentInfo ? studentInfo.grade : ''}} · {{studentInfo ? studentInfo.subject : ''}}</text>
+        <text class="detail-item">学号：{{studentInfo ? studentInfo.studentId : ''}}</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-label">成长指数</view>
+        <view class="progress-bg">
+          <view class="progress-fill" style="width: {{studentInfo ? studentInfo.progress : 0}}%"></view>
+        </view>
+        <view class="progress-text">{{studentInfo ? studentInfo.progress : 0}}%</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能导航 -->
+  <view class="nav-tabs">
+    <view class="tab {{activeTab === 'cases' ? 'active' : ''}}" bindtap="switchTab" data-tab="cases">
+      <text class="tab-icon">📚</text>
+      <text class="tab-text">成长案例</text>
+    </view>
+    <view class="tab {{activeTab === 'badges' ? 'active' : ''}}" bindtap="switchTab" data-tab="badges">
+      <text class="tab-icon">🏆</text>
+      <text class="tab-text">电子勋章</text>
+    </view>
+    <view class="tab {{activeTab === 'messages' ? 'active' : ''}}" bindtap="switchTab" data-tab="messages">
+      <text class="tab-icon">💬</text>
+      <text class="tab-text">悄悄话</text>
+    </view>
+  </view>
+
+  <!-- 成长案例 -->
+  <view class="tab-content" wx:if="{{activeTab === 'cases'}}">
+    <view class="section-header">
+      <text class="section-title">成长记录</text>
+      <button class="add-btn" bindtap="addCase" wx:if="{{userType === 'teacher'}}">+ 添加记录</button>
+    </view>
+    
+    <scroll-view class="cases-list" scroll-y="true">
+      <block wx:for="{{growthCases}}" wx:key="id">
+        <view class="case-item">
+          <view class="case-header">
+            <view class="case-date">{{item.date}}</view>
+            <view class="case-type {{item.type}}">{{item.typeName}}</view>
+          </view>
+          <view class="case-content">
+            <view class="case-title">{{item.title}}</view>
+            <view class="case-desc">{{item.description}}</view>
+            <view class="case-media" wx:if="{{item.media}}">
+              <image class="case-image" src="{{item.media}}" mode="aspectFill"></image>
+            </view>
+          </view>
+          <view class="case-footer">
+            <view class="case-tags">
+              <text wx:for="{{item.tags}}" wx:key="*this" class="case-tag">{{item}}</text>
+            </view>
+            <view class="case-actions" wx:if="{{userType === 'teacher'}}">
+              <text class="action-btn" bindtap="editCase" data-id="{{item.id}}">编辑</text>
+              <text class="action-btn delete" bindtap="deleteCase" data-id="{{item.id}}">删除</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 电子勋章 -->
+  <view class="tab-content" wx:if="{{activeTab === 'badges'}}">
+    <view class="section-header">
+      <text class="section-title">获得勋章</text>
+      <text class="badge-count">{{earnedBadges ? earnedBadges.length : 0}}/{{allBadges ? allBadges.length : 0}}</text>
+    </view>
+    
+    <view class="badges-grid">
+      <block wx:for="{{allBadges}}" wx:key="id">
+        <view class="badge-item {{item.isEarned ? 'earned' : 'locked'}}">
+          <view class="badge-icon">{{item.icon}}</view>
+          <view class="badge-name">{{item.name}}</view>
+          <view class="badge-desc">{{item.description}}</view>
+          <view class="badge-date" wx:if="{{item.isEarned}}">
+            {{item.earnedDate}}
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <view class="award-section" wx:if="{{userType === 'teacher'}}">
+      <view class="section-title">颁发勋章</view>
+      <view class="award-badges">
+        <block wx:for="{{allBadges}}" wx:key="id">
+          <view class="award-badge {{item.isEarned ? 'disabled' : ''}}" 
+                bindtap="awardBadge" data-id="{{item.id}}" 
+                wx:if="{{!item.isEarned}}">
+            <view class="badge-icon">{{item.icon}}</view>
+            <view class="badge-name">{{item.name}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 悄悄话 -->
+  <view class="tab-content" wx:if="{{activeTab === 'messages'}}">
+    <view class="section-header">
+      <text class="section-title">师生悄悄话</text>
+      <button class="add-btn" bindtap="sendMessage" wx:if="{{userType === 'teacher'}}">+ 发送消息</button>
+    </view>
+    
+    <scroll-view class="messages-list" scroll-y="true">
+      <block wx:for="{{messages}}" wx:key="id">
+        <view class="message-item {{item.sender === 'teacher' ? 'teacher' : 'student'}}">
+          <view class="message-avatar">
+            <image wx:if="{{item.sender === 'teacher' ? teacherAvatar : (studentInfo && studentInfo.avatar)}}" class="avatar-img" src="{{item.sender === 'teacher' ? teacherAvatar : (studentInfo && studentInfo.avatar)}}" mode="aspectFill"></image>
+            <view wx:else class="avatar-placeholder">{{item.sender === 'teacher' ? '👨‍🏫' : '👤'}}</view>
+          </view>
+          <view class="message-content">
+            <view class="message-bubble">
+              <view class="message-text">{{item.content}}</view>
+              <view class="message-time">{{item.time}}</view>
+            </view>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 添加成长案例弹窗 -->
+  <view class="modal-overlay {{showCaseModal ? 'show' : ''}}" bindtap="hideCaseModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">添加成长记录</text>
+        <text class="modal-close" bindtap="hideCaseModal">✕</text>
+      </view>
+      
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label">记录类型</text>
+          <picker mode="selector" range="{{caseTypes}}" range-key="name" bindchange="onCaseTypeChange" value="{{caseTypeIndex}}">
+            <view class="picker-input">
+              <text class="picker-text">{{caseTypes[caseTypeIndex].name}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">标题</text>
+          <input class="form-input" placeholder="请输入标题" bindinput="onCaseTitleInput" value="{{caseTitle}}" />
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">描述</text>
+          <textarea class="form-textarea" placeholder="详细描述学生的表现..." bindinput="onCaseDescInput" value="{{caseDescription}}"></textarea>
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">标签</text>
+          <view class="tags-input">
+            <block wx:for="{{caseTags}}" wx:key="*this">
+              <view class="tag-item">
+                <text class="tag-text">{{item}}</text>
+                <text class="tag-remove" bindtap="removeTag" data-tag="{{item}}">✕</text>
+              </view>
+            </block>
+            <input class="tag-input" placeholder="添加标签" bindconfirm="addTag" value="{{tagInput}}" bindinput="onTagInput" />
+          </view>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hideCaseModal">取消</button>
+        <button class="confirm-btn" bindtap="saveCase" disabled="{{!canSaveCase}}">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 发送悄悄话弹窗 -->
+  <view class="modal-overlay {{showMessageModal ? 'show' : ''}}" bindtap="hideMessageModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">发送悄悄话</text>
+        <text class="modal-close" bindtap="hideMessageModal">✕</text>
+      </view>
+      
+      <view class="modal-body">
+        <textarea class="message-input" placeholder="写下你想对学生说的话..." bindinput="onMessageInput" value="{{messageContent}}"></textarea>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hideMessageModal">取消</button>
+        <button class="confirm-btn" bindtap="sendMessageConfirm" disabled="{{!messageContent.trim()}}">发送</button>
+      </view>
+    </view>
+  </view>
+</view>

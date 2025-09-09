@@ -1,0 +1,164 @@
+<!--class-dynamics/index.wxml-->
+<view class="page">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-title">班级动态</view>
+    <view class="header-subtitle">记录课堂精彩瞬间，分享教育温暖</view>
+  </view>
+
+  <!-- 发布动态按钮 -->
+  <view class="publish-btn" bindtap="showPublishModal">
+    <text class="publish-icon">📝</text>
+    <text class="publish-text">发布动态</text>
+  </view>
+
+  <!-- 动态列表 -->
+  <scroll-view class="dynamics-list" scroll-y="true">
+    <block wx:for="{{dynamics}}" wx:key="id">
+      <view class="dynamic-item">
+        <!-- 动态头部信息 -->
+        <view class="dynamic-header">
+          <view class="teacher-info">
+            <image wx:if="{{item.teacherAvatar}}" class="teacher-avatar" src="{{item.teacherAvatar}}" mode="aspectFill"></image>
+            <view wx:else class="teacher-avatar teacher-avatar-placeholder">👨‍🏫</view>
+            <view class="teacher-details">
+              <view class="teacher-name">{{item.teacherName}}</view>
+              <view class="publish-time">{{item.publishTime}}</view>
+            </view>
+          </view>
+          <view class="dynamic-actions">
+            <text class="action-btn" bindtap="likeDynamic" data-id="{{item.id}}">
+              {{item.isLiked ? '❤️' : '🤍'}} {{item.likeCount}}
+            </text>
+          </view>
+        </view>
+
+        <!-- 动态内容 -->
+        <view class="dynamic-content">
+          <view class="dynamic-text">{{item.content}}</view>
+          
+          <!-- 标签 -->
+          <view class="dynamic-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">#{{item}}</text>
+          </view>
+
+          <!-- 图片/视频 -->
+          <view class="dynamic-media" wx:if="{{item.media && item.media.length > 0}}">
+            <view class="media-grid {{item.media.length === 1 ? 'single' : item.media.length === 2 ? 'double' : 'multiple'}}">
+              <block wx:for="{{item.media}}" wx:key="*this" wx:for-item="media">
+                <view class="media-item" bindtap="previewMedia" data-media="{{media}}" data-index="{{index}}" data-dynamic-id="{{item.id}}">
+                  <image wx:if="{{media.type === 'image'}}" class="media-image" src="{{media.url}}" mode="aspectFill"></image>
+                  <video wx:if="{{media.type === 'video'}}" class="media-video" src="{{media.url}}" poster="{{media.poster}}" controls="{{false}}"></video>
+                  <view wx:if="{{media.type === 'video'}}" class="video-play-btn">
+                    <text class="play-icon">▶️</text>
+                    <text class="video-duration">{{media.duration}}s</text>
+                  </view>
+                  <view class="media-type-indicator">{{media.type === 'image' ? '📷' : '🎥'}}</view>
+                </view>
+              </block>
+            </view>
+          </view>
+        </view>
+
+        <!-- 动态底部 -->
+        <view class="dynamic-footer">
+          <view class="interaction-stats">
+            <text class="stat-item">👀 {{item.viewCount}} 次浏览</text>
+            <text class="stat-item comment-btn" bindtap="viewComments" data-id="{{item.id}}">💬 {{item.commentCount}} 条评论 {{item.showComments ? '（收起）' : '（展开）'}}</text>
+          </view>
+        </view>
+
+        <!-- 评论列表（内联显示，可收起） -->
+        <view wx:if="{{item.showComments}}" class="comments-section">
+          <block wx:for="{{item.comments}}" wx:key="id">
+            <view class="comment-item">
+              <view class="comment-author">{{item.author}}</view>
+              <view class="comment-content">{{item.content}}</view>
+              <view class="comment-time">{{item.time}}</view>
+            </view>
+          </block>
+          <view class="comment-actions">
+            <button size="mini" bindtap="showCommentModal" data-dynamic-id="{{item.id}}">发表评论</button>
+          </view>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- 发布动态弹窗 -->
+  <view class="modal-overlay {{showPublishModal ? 'show' : ''}}" bindtap="hidePublishModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">发布班级动态</text>
+        <text class="modal-close" bindtap="hidePublishModal">✕</text>
+      </view>
+      
+      <view class="modal-body">
+        <!-- 内容输入 -->
+        <textarea class="content-input" placeholder="分享课堂精彩瞬间..." bindinput="onContentInput" value="{{publishContent}}"></textarea>
+        
+        <!-- 预设标签 -->
+        <view class="preset-tags">
+          <view class="tags-title">选择标签</view>
+          <view class="tags-list">
+            <block wx:for="{{presetTags}}" wx:key="*this">
+              <view class="preset-tag {{selectedTags.indexOf(item) > -1 ? 'selected' : ''}}" bindtap="toggleTag" data-tag="{{item}}">
+                #{{item}}
+              </view>
+            </block>
+          </view>
+        </view>
+
+        <!-- 媒体上传 -->
+        <view class="media-upload">
+          <view class="upload-title">
+            <text>添加图片/视频</text>
+            <text class="upload-tip">记录课堂精彩瞬间</text>
+          </view>
+          
+          <!-- 上传选项 -->
+          <view class="upload-options">
+            <view class="upload-btn" bindtap="chooseImage">
+              <text class="upload-icon">📷</text>
+              <text class="upload-text">图片</text>
+              <text class="upload-desc">最多9张</text>
+            </view>
+            <view class="upload-btn" bindtap="chooseVideo">
+              <text class="upload-icon">🎥</text>
+              <text class="upload-text">视频</text>
+              <text class="upload-desc">限时90秒</text>
+            </view>
+          </view>
+          
+          <!-- 已选择的媒体 -->
+          <view class="selected-media" wx:if="{{selectedMedia && selectedMedia.length > 0}}">
+            <view class="media-count">已选择 {{selectedMedia.length}}/9 个文件</view>
+            <view class="media-grid">
+              <block wx:for="{{selectedMedia}}" wx:key="*this" wx:for-item="media">
+                <view class="media-preview">
+                  <image wx:if="{{media.type === 'image'}}" class="preview-image" src="{{media.url}}" mode="aspectFill"></image>
+                  <video wx:if="{{media.type === 'video'}}" class="preview-video" src="{{media.url}}" poster="{{media.poster}}" controls="{{false}}"></video>
+                  <view wx:if="{{media.type === 'video'}}" class="video-duration">{{media.duration}}s</view>
+                  <view class="media-remove" bindtap="removeMedia" data-index="{{index}}">✕</view>
+                  <view class="media-type-badge">{{media.type === 'image' ? '图片' : '视频'}}</view>
+                </view>
+              </block>
+            </view>
+          </view>
+          
+          <!-- 使用提示 -->
+          <view class="upload-tips">
+            <view class="tip-item">💡 可以记录：课堂精彩瞬间、小组讨论、实验成功、学生演讲等</view>
+            <view class="tip-item">📱 支持拍照、录像或从相册选择</view>
+            <view class="tip-item">⚡ 图片会自动压缩，视频限制90秒</view>
+          </view>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hidePublishModal">取消</button>
+        <button class="publish-btn-modal" bindtap="publishDynamic" disabled="{{!canPublish}}">发布</button>
+      </view>
+    </view>
+  </view>
+</view>

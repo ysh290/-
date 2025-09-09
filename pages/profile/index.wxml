@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="profile">
+    <image wx:if="{{user.avatarUrl}}" class="avatar" src="{{user.avatarUrl}}"></image>
+    <view wx:else class="avatar avatar-placeholder">👤</view>
+    <view class="name">{{user.name || '未登录'}}</view>
+    <button size="mini" bindtap="login">{{user.name ? '退出登录' : '登录'}}</button>
+  </view>
+  <view class="list">
+    <view class="item">我的发布</view>
+    <view class="item">我的收藏</view>
+    <view class="item" bindtap="about">关于应用</view>
+  </view>
+</view>
+

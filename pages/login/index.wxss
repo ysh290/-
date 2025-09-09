@@ -1,0 +1,184 @@
+.login-page {
+  min-height: 93vh;
+  background: #f9f5ee;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.welcome-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #7a5b38;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+.logo { width: 60px; height: 60px; margin-bottom: 8px; }
+.welcome-text {
+  font-size: 16px;
+  /* color: #7a6a53; */
+  color: #d0532c;
+  line-height: 1.6;
+  padding: 0 20px;
+}
+
+/* 登录方式切换标签 */
+.login-tabs {
+  display: flex;
+  background: #fff;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(122, 90, 56, 0.1);
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 12px 16px;
+  font-size: 16px;
+  color: #7a6a53;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.tab.active {
+  background: #d0532c;
+  color: #fff;
+  font-weight: 600;
+}
+
+.login-form {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(122, 90, 56, 0.1);
+  margin-bottom: 24px;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.input {
+  flex: 1;
+  background: #f9f5ee;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 16px;
+  border: none;
+}
+
+/* 密码显示/隐藏切换 */
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.toggle-icon {
+  font-size: 18px;
+  color: #7a6a53;
+}
+
+/* 用户类型选择器 */
+.picker-input {
+  flex: 1;
+  background: #f9f5ee;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #7a6a53;
+}
+
+.picker-text {
+  flex: 1;
+}
+
+.picker-arrow {
+  font-size: 12px;
+  color: #d0532c;
+}
+
+.code-btn {
+  position: absolute;
+  right: 8px;
+  background: #d0532c;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.login-btn {
+  width: 100%;
+  background: #d0532c;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.login-btn[disabled] {
+  background: #ccc;
+  color: #999;
+}
+
+.other-login {
+  text-align: center;
+}
+
+.divider {
+  color: #7a6a53;
+  font-size: 14px;
+  margin: 16px 0;
+  position: relative;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e0e0e0;
+  z-index: 1;
+}
+
+.divider {
+  background: #f9f5ee;
+  padding: 0 16px;
+  z-index: 2;
+  position: relative;
+}
+
+.wechat-login {
+  background: #07c160;
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.wechat-icon {
+  font-size: 18px;
+}

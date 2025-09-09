@@ -1,0 +1,12 @@
+.page { padding: 12px; }
+.header { font-size: 18px; font-weight: 600; margin-bottom: 12px; color: #7a5b38; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 10px; }
+.tile { background: #fff; border-radius: 12px; padding: 10px; box-shadow: 0 2px 6px rgba(122, 90, 56, 0.08); }
+.thumb { width: 100%; height: 120px; border-radius: 8px; }
+.thumb-placeholder { display: flex; align-items: center; justify-content: center; font-size: 48px; color: #999; background: #f0f0f0; }
+.name { margin-top: 6px; font-weight: 600; color: #7a6a53; }
+.grade { font-size: 11px; color: #6b6b6b; margin-top: 2px; }
+.progress { font-size: 12px; color: #d0532c; font-weight: 600; margin-top: 4px; }
+.achievements { margin-top: 6px; }
+.achievement { display: inline-block; background: #f4efe6; color: #7a6a53; font-size: 10px; padding: 2px 6px; border-radius: 8px; margin-right: 4px; margin-bottom: 2px; }
+

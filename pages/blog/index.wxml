@@ -1,0 +1,22 @@
+<view class="page">
+  <button class="fab" type="primary" bindtap="newPost">写随笔</button>
+  <block wx:for="{{posts}}" wx:key="id">
+    <view class="card">
+      <view class="title">{{item.title}}</view>
+      <view class="meta">{{item.author}} · {{item.date}}</view>
+      <view class="content">{{item.excerpt}}</view>
+      <view class="tags">
+        <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+      <view class="stats">
+        <view class="stat" bindtap="likePost" data-id="{{item.id}}">👍 {{item.likes}}</view>
+        <view class="stat">💬 {{item.comments}}</view>
+      </view>
+      <view class="actions">
+        <button size="mini" bindtap="openPost" data-id="{{item.id}}">查看</button>
+        <button size="mini" bindtap="comment" data-id="{{item.id}}">评论</button>
+      </view>
+    </view>
+  </block>
+</view>
+

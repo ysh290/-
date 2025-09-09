@@ -1,0 +1,15 @@
+.page { padding: 12px; }
+.header { font-size: 18px; font-weight: 600; margin-bottom: 12px; color: #7a5b38; }
+.summary { background: #f9f5ee; padding: 12px; border-radius: 10px; color: #7a6a53; }
+.student-name { font-weight: 600; margin-bottom: 6px; }
+.student-stats { display: flex; justify-content: space-between; font-size: 12px; margin: 6px 0; }
+.tap-hint { font-size: 10px; color: #9a9a9a; text-align: center; margin-top: 4px; }
+.msgs { margin: 12px 0; }
+.msg { margin-bottom: 10px; display: flex; flex-direction: column; }
+.msg .bubble { display: inline-block; padding: 8px 12px; border-radius: 12px; background: #fff; box-shadow: 0 2px 6px rgba(122, 90, 56, 0.08); max-width: 80%; }
+.msg.teacher .bubble { background: #ffe8d6; align-self: flex-start; }
+.msg.parent .bubble { background: #e8f5e9; align-self: flex-end; }
+.time { font-size: 10px; color: #9a9a9a; margin-top: 2px; }
+.input-row { display: flex; gap: 8px; align-items: center; }
+.input { flex: 1; background: #fff; padding: 10px 12px; border-radius: 10px; }
+

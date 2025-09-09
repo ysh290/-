@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="header">课程大纲</view>
+  <picker mode="selector" range="{{grades}}" bindchange="onGradeChange">
+    <view class="picker">年级：{{grades[gradeIndex]}}</view>
+  </picker>
+  <picker mode="selector" range="{{subjects}}" bindchange="onSubjectChange">
+    <view class="picker">科目：{{subjects[subjectIndex]}}</view>
+  </picker>
+  <view class="outline">
+    <block wx:for="{{outline}}" wx:key="title">
+      <view class="card">
+        <view class="card-title">{{item.title}}</view>
+        <view class="card-desc">{{item.desc}}</view>
+      </view>
+    </block>
+  </view>
+</view>
+

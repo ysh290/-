@@ -1,0 +1,90 @@
+<!--index.wxml-->
+<scroll-view class="scrollarea" scroll-y type="list">
+  <!-- Logo and App Name -->
+  <view class="header">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <view class="app-name">伴学时光</view>
+    <view class="app-subtitle">用心教育 · 点亮未来</view>
+  </view>
+
+  <!-- Educational Philosophy -->
+  <view class="philosophy">
+    <view class="philosophy-title">教育理念</view>
+    <view class="heart-icon">❤️</view>
+    <view class="philosophy-text">教育不是注满一桶水，而是点燃一把火。每个孩子都是独特的个体，我们要用心去发现他们的闪光点，用爱去浇灌他们的成长。</view>
+    <view class="philosophy-signature">——致所有的学生和家长</view>
+  </view>
+
+  <!-- Carousel -->
+  <swiper class="carousel" indicator-dots="true" autoplay="true" interval="3000" duration="500">
+    <swiper-item>
+      <view class="carousel-item">
+        <image class="carousel-img" src="/images/carousel/3.jpg" mode="aspectFill"></image>
+        <view class="carousel-text">见证学生成长</view>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-item">
+        <image class="carousel-img" src="/images/carousel/2.jpg" mode="aspectFill"></image>
+        <view class="carousel-text">见证学生成长</view>
+        <!-- <view class="carousel-text">系统化课程设计</view> -->
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-item">
+        <image class="carousel-img" src="/images/carousel/1.jpg" mode="aspectFill"></image>
+        <view class="carousel-text">见证学生成长</view>
+        <!-- <view class="carousel-text">丰富教学资源</view> -->
+      </view>
+    </swiper-item>
+    
+  </swiper>
+
+  <!-- Teaching Services -->
+  <view class="services">
+    <view class="services-title">教学服务</view>
+    <view class="services-desc">为学生和家长提供全方位的教学支持与服务</view>
+  </view>
+
+  <!-- Core Modules -->
+  <view class="grid">
+    <view class="card" bindtap="go" data-url="/pages/cases/index">
+      <view class="card-icon">🌟</view>
+      <view class="card-title">学生成长案例</view>
+      <view class="card-desc">记录每一个孩子的成长足迹，见证蜕变过程</view>
+    </view>
+    <view class="card" bindtap="go" data-url="/pages/growth-analyzer/index">
+      <view class="card-icon">📊</view>
+      <view class="card-title">成长数据AI分析仪</view>
+      <view class="card-desc">AI整合瞬间、勋章与成绩，生成可视化成长曲线与个性化报告</view>
+    </view>
+    <view class="card" bindtap="go" data-url="/pages/class-dynamics/index">
+      <view class="card-icon">📱</view>
+      <view class="card-title">班级动态</view>
+      <view class="card-desc">记录教学路上的点点滴滴，分享教育心得</view>
+    </view>
+    <view class="card" bindtap="go" data-url="/pages/syllabus/index">
+      <view class="card-icon">📚</view>
+      <view class="card-title">课程大纲整理</view>
+      <view class="card-desc">按年级科目系统化设计，帮助学生循序渐进掌握知识</view>
+    </view>
+    <view class="card" bindtap="go" data-url="/pages/resources/index">
+      <view class="card-icon">📁</view>
+      <view class="card-title">教学资源库</view>
+      <view class="card-desc">丰富的教学资源，支持在线预览和免费下载</view>
+    </view>
+    
+    <!-- <view class="card" bindtap="go" data-url="/pages/blog/index">
+      <view class="card-icon">✍️</view>
+      <view class="card-title">教育随笔博客</view>
+      <view class="card-desc">记录教学路上的点点滴滴，分享教育心得</view>
+    </view> -->
+    <view class="card" bindtap="go" data-url="/pages/parent/index">
+      <view class="card-icon">💬</view>
+      <view class="card-title">家长沟通入口</view>
+      <view class="card-desc">建立家校沟通桥梁，共同关注孩子成长</view>
+    </view>
+    
+   
+  </view>
+</scroll-view>

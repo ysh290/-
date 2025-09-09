@@ -1,0 +1,73 @@
+<view class="login-page">
+  <view class="welcome-section">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <view class="welcome-title">欢迎来到伴学时光</view>
+    <view class="welcome-text">用心教育 · 点亮未来</view>
+  </view>
+  
+  <!-- 登录方式切换 -->
+  <view class="login-tabs">
+    <view class="tab {{loginType === 'password' ? 'active' : ''}}" bindtap="switchLoginType" data-type="password">
+      账号密码
+    </view>
+    <view class="tab {{loginType === 'phone' ? 'active' : ''}}" bindtap="switchLoginType" data-type="phone">
+      手机验证码
+    </view>
+  </view>
+  
+  <!-- 账号密码登录 -->
+  <view class="login-form" wx:if="{{loginType === 'password'}}">
+    <view class="form-item">
+      <input class="input" placeholder="请输入用户名" bindinput="onUsernameInput" value="{{username}}" />
+    </view>
+    <view class="form-item">
+      <input class="input" placeholder="请输入密码" password="{{!showPassword}}" bindinput="onPasswordInput" value="{{password}}" />
+      <view class="password-toggle" bindtap="togglePassword">
+        <text class="toggle-icon">{{showPassword ? '👁️' : '👁️‍🗨️'}}</text>
+      </view>
+    </view>
+    <view class="form-item">
+      <picker mode="selector" range="{{userTypes}}" range-key="name" bindchange="onUserTypeChange" value="{{userTypeIndex}}">
+        <view class="picker-input">
+          <text class="picker-text">{{userTypes[userTypeIndex].name}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+    <button class="login-btn" type="primary" bindtap="loginWithPassword" disabled="{{!canLoginPassword}}">
+      登录
+    </button>
+  </view>
+  
+  <!-- 手机验证码登录 -->
+  <view class="login-form" wx:if="{{loginType === 'phone'}}">
+    <view class="form-item">
+      <input class="input" placeholder="请输入手机号" type="number" bindinput="onPhoneInput" value="{{phone}}" />
+    </view>
+    <view class="form-item">
+      <input class="input" placeholder="请输入验证码" type="number" bindinput="onCodeInput" value="{{code}}" />
+      <button class="code-btn" size="mini" bindtap="sendCode" disabled="{{codeDisabled}}">
+        {{codeText}}
+      </button>
+    </view>
+    <view class="form-item">
+      <picker mode="selector" range="{{userTypes}}" range-key="name" bindchange="onUserTypeChange" value="{{userTypeIndex}}">
+        <view class="picker-input">
+          <text class="picker-text">{{userTypes[userTypeIndex].name}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+    <button class="login-btn" type="primary" bindtap="loginWithPhone" disabled="{{!canLoginPhone}}">
+      登录
+    </button>
+  </view>
+  
+  <view class="other-login">
+    <view class="divider">或</view>
+    <button class="wechat-login" open-type="getUserInfo" bindgetuserinfo="onWechatLogin">
+      <text class="wechat-icon">💬</text>
+      微信快速登录
+    </button>
+  </view>
+</view>

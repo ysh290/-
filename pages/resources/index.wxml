@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="search-row">
+    <input class="search" placeholder="搜索课件/题库/素材" bindinput="onSearchInput" />
+    <button size="mini" bindtap="onSearch">检索</button>
+  </view>
+  <scroll-view class="filters" scroll-x>
+    <view class="chip {{activeCategory==='全部'?'active':''}}" data-cat="全部" bindtap="onCategoryTap">全部</view>
+    <view class="chip" wx:for="{{categories}}" wx:key="*this" data-cat="{{item}}" bindtap="onCategoryTap">{{item}}</view>
+  </scroll-view>
+  <view class="list">
+    <block wx:for="{{resources}}" wx:key="id">
+      <view class="card">
+        <view class="title">{{item.title}}</view>
+        <view class="meta">{{item.subject}} · {{item.grade}} · {{item.type}} · {{item.size}}</view>
+        <view class="stats">下载次数：{{item.downloads}}</view>
+        <view class="actions">
+          <button size="mini" bindtap="preview" data-id="{{item.id}}">预览</button>
+          <button size="mini" type="warn" bindtap="download" data-id="{{item.id}}">下载</button>
+        </view>
+      </view>
+    </block>
+  </view>
+  <button class="fab" type="primary" bindtap="onUpload">上传资源</button>
+</view>
+

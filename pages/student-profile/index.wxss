@@ -1,0 +1,619 @@
+/* student-profile/index.wxss */
+.page {
+  background: #f9f5ee;
+  min-height: 100vh;
+}
+
+/* 学生头部信息 */
+.student-header {
+  background: #fff;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(122, 90, 56, 0.1);
+  margin-bottom: 16px;
+}
+
+.student-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  font-size: 32px;
+  color: #999;
+}
+
+.student-info {
+  flex: 1;
+}
+
+.student-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #7a5b38;
+  margin-bottom: 8px;
+}
+
+.student-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.detail-item {
+  font-size: 14px;
+  color: #7a6a53;
+}
+
+.progress-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: #7a6a53;
+  min-width: 60px;
+}
+
+.progress-bg {
+  flex: 1;
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d0532c, #ff6b35);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #d0532c;
+  font-weight: 600;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* 功能导航 */
+.nav-tabs {
+  display: flex;
+  background: #fff;
+  margin: 0 16px 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(122, 90, 56, 0.1);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 8px;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.tab.active {
+  background: #d0532c;
+  color: #fff;
+}
+
+.tab-icon {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.tab-text {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* 标签内容 */
+.tab-content {
+  padding: 0 16px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #7a5b38;
+}
+
+.badge-count {
+  font-size: 14px;
+  color: #7a6a53;
+  background: #f9f5ee;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.add-btn {
+  background: #d0532c;
+  color: #fff;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: none;
+}
+
+/* 成长案例列表 */
+.cases-list {
+  height: calc(100vh - 300px);
+}
+
+.case-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(122, 90, 56, 0.1);
+}
+
+.case-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.case-date {
+  font-size: 12px;
+  color: #999;
+}
+
+.case-type {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.case-type.answer { background: #e3f2fd; color: #1976d2; }
+.case-type.homework { background: #f3e5f5; color: #7b1fa2; }
+.case-type.help { background: #e8f5e8; color: #388e3c; }
+.case-type.performance { background: #fff3e0; color: #f57c00; }
+.case-type.innovation { background: #fce4ec; color: #c2185b; }
+.case-type.teamwork { background: #e0f2f1; color: #00695c; }
+
+.case-content {
+  margin-bottom: 12px;
+}
+
+.case-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #7a5b38;
+  margin-bottom: 8px;
+}
+
+.case-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 12px;
+}
+
+.case-media {
+  margin-top: 12px;
+}
+
+.case-image {
+  width: 100%;
+  max-width: 200px;
+  height: 120px;
+  border-radius: 8px;
+  background: #f0f0f0;
+}
+
+.case-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.case-tag {
+  background: #f9f5ee;
+  color: #7a6a53;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.case-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  font-size: 12px;
+  color: #7a6a53;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #f9f5ee;
+}
+
+.action-btn.delete {
+  color: #d32f2f;
+  background: #ffebee;
+}
+
+/* 勋章网格 */
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.badge-item {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(122, 90, 56, 0.1);
+  transition: all 0.3s ease;
+}
+
+.badge-item.earned {
+  border: 2px solid #d0532c;
+  background: linear-gradient(135deg, #fff, #f9f5ee);
+}
+
+.badge-item.locked {
+  opacity: 0.5;
+  background: #f5f5f5;
+}
+
+.badge-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.badge-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #7a5b38;
+  margin-bottom: 4px;
+}
+
+.badge-desc {
+  font-size: 12px;
+  color: #7a6a53;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.badge-date {
+  font-size: 10px;
+  color: #d0532c;
+  background: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* 颁发勋章 */
+.award-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(122, 90, 56, 0.1);
+}
+
+.award-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.award-badge {
+  background: #f9f5ee;
+  border: 2px dashed #d0532c;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  min-width: 80px;
+  transition: all 0.3s ease;
+}
+
+.award-badge.disabled {
+  opacity: 0.3;
+  border-color: #ccc;
+}
+
+.award-badge .badge-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.award-badge .badge-name {
+  font-size: 12px;
+  color: #7a6a53;
+}
+
+/* 消息列表 */
+.messages-list {
+  height: calc(100vh - 300px);
+}
+
+.message-item {
+  display: flex;
+  margin-bottom: 16px;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.message-item.teacher {
+  flex-direction: row;
+}
+
+.message-item.student {
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.message-content {
+  flex: 1;
+  max-width: 70%;
+}
+
+.message-bubble {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(122, 90, 56, 0.1);
+  position: relative;
+}
+
+.message-item.teacher .message-bubble {
+  background: #d0532c;
+  color: #fff;
+}
+
+.message-text {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+
+.message-time {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow: hidden;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.modal-overlay.show .modal-content {
+  transform: scale(1);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #7a5b38;
+}
+
+.modal-close {
+  font-size: 20px;
+  color: #999;
+  padding: 4px;
+}
+
+.modal-body {
+  padding: 20px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.form-item {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #7a5b38;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  background: #f9f5ee;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 100px;
+  background: #f9f5ee;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+}
+
+.picker-input {
+  background: #f9f5ee;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #7a6a53;
+}
+
+.picker-text {
+  flex: 1;
+}
+
+.picker-arrow {
+  font-size: 12px;
+  color: #d0532c;
+}
+
+.tags-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #f9f5ee;
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 40px;
+  align-items: center;
+}
+
+.tag-item {
+  display: flex;
+  align-items: center;
+  background: #d0532c;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  gap: 4px;
+}
+
+.tag-remove {
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.tag-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  min-width: 100px;
+}
+
+.message-input {
+  width: 100%;
+  min-height: 120px;
+  background: #f9f5ee;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  padding: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.cancel-btn {
+  flex: 1;
+  background: #f9f5ee;
+  color: #7a6a53;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+}
+
+.confirm-btn {
+  flex: 1;
+  background: #d0532c;
+  color: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+}
+
+.confirm-btn[disabled] {
+  background: #ccc;
+  color: #999;
+}

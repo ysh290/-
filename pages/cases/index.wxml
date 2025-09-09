@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="header">学生成长案例</view>
+  <view class="grid">
+    <block wx:for="{{cases}}" wx:key="id">
+      <view class="tile" bindtap="onCaseTap" data-id="{{item.id}}">
+        <image wx:if="{{item.thumb}}" class="thumb" src="{{item.thumb}}" mode="aspectFill"></image>
+        <view wx:else class="thumb thumb-placeholder"></view>
+        <view class="name">{{item.name}}</view>
+        <view class="grade">{{item.grade}} · {{item.subject}}</view>
+        <view class="progress">进步指数：{{item.progress}}%</view>
+        <view class="achievements">
+          <text wx:for="{{item.achievements}}" wx:key="*this" class="achievement">{{item}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>
+

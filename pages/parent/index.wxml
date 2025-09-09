@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="header">家校沟通</view>
+  <view class="summary" bindtap="onStudentSelect">
+    <view class="student-name">学生：{{studentInfo.name}}（{{studentInfo.grade}}）</view>
+    <view class="student-stats">
+      <view>最近成绩：{{studentInfo.recentScore}}分</view>
+      <view>出勤率：{{studentInfo.attendance}}%</view>
+      <view>作业完成度：{{studentInfo.homework}}%</view>
+    </view>
+    <view class="tap-hint">点击切换学生</view>
+  </view>
+  <view class="msgs">
+    <block wx:for="{{messages}}" wx:key="id">
+      <view class="msg {{item.role}}">
+        <view class="bubble">{{item.text}}</view>
+        <view class="time">{{item.time}}</view>
+      </view>
+    </block>
+  </view>
+  <view class="input-row">
+    <input class="input" placeholder="发送家校沟通信息" bindinput="onInput" value="{{draft}}" />
+    <button size="mini" type="primary" bindtap="send">发送</button>
+  </view>
+</view>
+

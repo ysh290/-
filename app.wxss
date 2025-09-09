@@ -1,0 +1,21 @@
+/**app.wxss**/
+page {
+  background: #f9f5ee; /* 宣纸纹理可后续用自定义背景图 */
+}
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+  box-sizing: border-box;
+}
+
+/* 主题色变量（用作参考）
+  主色：低饱和棕黄 #7a6a53
+  强调：橙红 #d0532c
+*/
+button[type="primary"] { background-color: #d0532c; border-color: #d0532c; }
+button[type="warn"] { background-color: #7a6a53; border-color: #7a6a53; }
+text, view { color: inherit; }
