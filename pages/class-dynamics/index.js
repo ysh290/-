@@ -313,36 +313,26 @@ Page({
     const isLoggedIn = wx.getStorageSync('is_logged_in')
     const userInfo = wx.getStorageSync('user_info')
     
-    if (!isLoggedIn || !userInfo) {
-      wx.showModal({
-        title: '提示',
-        content: '请先登录',
-        showCancel: false,
-        success: () => {
-          wx.navigateTo({ url: '/pages/login/index' })
-        }
-      })
-      return
-    }
-
-    // 只有教师可以发布动态
-    if (!userInfo || userInfo.userType !== 'teacher') {
-      wx.showToast({
-        title: '只有教师可以发布动态',
-        icon: 'none'
-      })
-    }
+    // 设置登录状态和用户类型
+    this.setData({ 
+      isLoggedIn: !!isLoggedIn,
+      userType: userInfo ? userInfo.userType : '',
+      canPublish: isLoggedIn && userInfo && userInfo.userType === 'teacher'
+    })
   },
 
 
   // 显示发布弹窗
   showPublishModal() {
-    const userInfo = wx.getStorageSync('user_info')
-    if (!userInfo || userInfo.userType !== 'teacher') {
-      wx.showToast({
-        title: '只有教师可以发布动态',
-        icon: 'none'
-      })
+    if (!this.data.canPublish) {
+      if (!this.data.isLoggedIn) {
+        wx.navigateTo({ url: '/pages/login/index' })
+      } else {
+        wx.showToast({
+          title: '只有教师可以发布动态',
+          icon: 'none'
+        })
+      }
       return
     }
     

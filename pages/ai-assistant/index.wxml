@@ -1,0 +1,165 @@
+<!--pages/ai-assistant/index.wxml-->
+<view class="container">
+  <!-- 头部区域 -->
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="ai-character">
+        <view class="character-bg">
+          <view class="cloud">☁️</view>
+          <view class="robot">🤖</view>
+        </view>
+      </view>
+      <view class="greeting">
+        <view class="greeting-title">AI智能助手</view>
+        <view class="greeting-text">Hi~ 需要我帮你做什么?</view>
+        <view class="greeting-subtitle">个性化学习，智能分析，精准干预</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能分类标签 -->
+  <view class="category-tabs">
+    <view class="tab {{currentCategory === 'learning' ? 'active' : ''}}" data-category="learning" bindtap="switchCategory">
+      <view class="tab-icon">📚</view>
+      <view class="tab-text">学习分析</view>
+    </view>
+    <view class="tab {{currentCategory === 'emotion' ? 'active' : ''}}" data-category="emotion" bindtap="switchCategory">
+      <view class="tab-icon">🎭</view>
+      <view class="tab-text">情感监测</view>
+    </view>
+    <view class="tab {{currentCategory === 'intervention' ? 'active' : ''}}" data-category="intervention" bindtap="switchCategory">
+      <view class="tab-icon">🚨</view>
+      <view class="tab-text">智能干预</view>
+    </view>
+  </view>
+
+  <!-- 功能卡片区域 -->
+  <view class="function-cards">
+    <!-- 学习分析功能 -->
+    <view class="card-section" wx:if="{{currentCategory === 'learning'}}">
+      <!-- 主要功能卡片 -->
+      <view class="main-card learning-card" bindtap="navigateToFunction" data-function="personalized-learning">
+        <view class="card-icon main-icon">📚</view>
+        <view class="card-content">
+          <view class="card-title">个性化学习路径</view>
+          <view class="card-desc">AI根据学习数据生成专属学习计划，提高学习效率</view>
+        </view>
+        <view class="card-arrow">→</view>
+      </view>
+
+      <!-- 双列功能卡片 -->
+      <view class="dual-cards">
+        <view class="small-card" bindtap="navigateToFunction" data-function="knowledge-gaps">
+          <view class="card-icon small-icon">🎯</view>
+          <view class="card-title">知识漏洞分析</view>
+          <view class="card-desc">精准识别学习薄弱环节</view>
+        </view>
+        <view class="small-card" bindtap="navigateToFunction" data-function="learning-progress">
+          <view class="card-icon small-icon">📊</view>
+          <view class="card-title">学习进度追踪</view>
+          <view class="card-desc">实时监控学习状态变化</view>
+        </view>
+      </view>
+
+      <view class="dual-cards">
+        <view class="small-card" bindtap="navigateToFunction" data-function="adaptive-exercises">
+          <view class="card-icon small-icon">💪</view>
+          <view class="card-title">自适应练习</view>
+          <view class="card-desc">动态调整题目难度</view>
+        </view>
+        <view class="small-card" bindtap="navigateToFunction" data-function="learning-recommendations">
+          <view class="card-icon small-icon">💡</view>
+          <view class="card-title">学习建议</view>
+          <view class="card-desc">个性化学习资源推荐</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 情感监测功能 -->
+    <view class="card-section" wx:if="{{currentCategory === 'emotion'}}">
+      <view class="main-card emotion-card" bindtap="navigateToFunction" data-function="emotion-analysis">
+        <view class="card-icon main-icon">🎭</view>
+        <view class="card-content">
+          <view class="card-title">多模态情绪识别</view>
+          <view class="card-desc">通过语音和表情分析学生情绪状态</view>
+        </view>
+        <view class="card-arrow">→</view>
+      </view>
+
+      <view class="dual-cards">
+        <view class="small-card" bindtap="navigateToFunction" data-function="emotion-trend">
+          <view class="card-icon small-icon">📈</view>
+          <view class="card-title">情绪趋势分析</view>
+          <view class="card-desc">生成情绪波动曲线图</view>
+        </view>
+        <view class="small-card" bindtap="navigateToFunction" data-function="stress-detection">
+          <view class="card-icon small-icon">⚠️</view>
+          <view class="card-title">压力检测</view>
+          <view class="card-desc">识别学习压力和焦虑</view>
+        </view>
+      </view>
+
+      <view class="dual-cards">
+        <view class="small-card" bindtap="navigateToFunction" data-function="engagement-analysis">
+          <view class="card-icon small-icon">🎯</view>
+          <view class="card-title">专注度分析</view>
+          <view class="card-desc">监测学习专注程度</view>
+        </view>
+        <view class="small-card" bindtap="navigateToFunction" data-function="mood-insights">
+          <view class="card-icon small-icon">🔍</view>
+          <view class="card-title">情绪洞察</view>
+          <view class="card-desc">深度分析情绪变化原因</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 智能干预功能 -->
+    <view class="card-section" wx:if="{{currentCategory === 'intervention'}}">
+      <view class="main-card intervention-card" bindtap="navigateToFunction" data-function="early-warning">
+        <view class="card-icon main-icon">🚨</view>
+        <view class="card-content">
+          <view class="card-title">早期预警系统</view>
+          <view class="card-desc">智能识别学习风险，提前预警干预</view>
+        </view>
+        <view class="card-arrow">→</view>
+      </view>
+
+      <view class="dual-cards">
+        <view class="small-card" bindtap="navigateToFunction" data-function="auto-intervention">
+          <view class="card-icon small-icon">🤖</view>
+          <view class="card-title">自动干预</view>
+          <view class="card-desc">智能推送鼓励和建议</view>
+        </view>
+        <view class="small-card" bindtap="navigateToFunction" data-function="parent-notification">
+          <view class="card-icon small-icon">👨‍👩‍👧‍👦</view>
+          <view class="card-title">家长通知</view>
+          <view class="card-desc">及时通知家长学生状态</view>
+        </view>
+      </view>
+
+      <view class="dual-cards">
+        <view class="small-card" bindtap="navigateToFunction" data-function="teacher-report">
+          <view class="card-icon small-icon">📋</view>
+          <view class="card-title">教师报告</view>
+          <view class="card-desc">生成详细学习情况报告</view>
+        </view>
+        <view class="small-card" bindtap="navigateToFunction" data-function="communication-tips">
+          <view class="card-icon small-icon">💬</view>
+          <view class="card-title">沟通建议</view>
+          <view class="card-desc">提供个性化沟通话术</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 探索更多按钮 -->
+  <view class="explore-more" bindtap="showMoreFunctions">
+    <view class="sparkle-icon">✨</view>
+    <text>探索更多</text>
+  </view>
+
+ 
+
+  
+</view>

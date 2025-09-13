@@ -182,3 +182,32 @@
 .wechat-icon {
   font-size: 18px;
 }
+
+/* 跳过登录按钮 */
+.skip-login {
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+.skip-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #7a6a53;
+  color: #7a6a53;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.skip-btn:active {
+  background: rgba(122, 106, 83, 0.1);
+}
+
+.skip-icon {
+  font-size: 16px;
+}

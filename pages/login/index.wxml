@@ -65,9 +65,17 @@
   
   <view class="other-login">
     <view class="divider">或</view>
-    <button class="wechat-login" open-type="getUserInfo" bindgetuserinfo="onWechatLogin">
+    <button class="wechat-login" bindtap="onWechatLogin">
       <text class="wechat-icon">💬</text>
       微信快速登录
+    </button>
+  </view>
+  
+  <!-- 跳过登录选项 -->
+  <view class="skip-login">
+    <button class="skip-btn" bindtap="skipLogin">
+      <text class="skip-icon">🚀</text>
+      跳过登录，直接体验
     </button>
   </view>
 </view>

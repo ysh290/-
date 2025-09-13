@@ -1,8 +1,120 @@
-.page { padding: 16px; }
-.profile { display: flex; flex-direction: column; align-items: center; }
-.avatar { width: 80px; height: 80px; border-radius: 50%; background: #f4efe6; }
-.name { margin: 8px 0 16px; color: #7a6a53; font-weight: 600; }
-.list { margin-top: 12px; background: #fff; border-radius: 12px; overflow: hidden; }
-.item { padding: 14px 16px; border-bottom: .5px solid rgba(0,0,0,.06); color: #333; }
-.item:last-child { border-bottom: 0; }
+.page { 
+  padding: 16px; 
+  background: #f9f5ee;
+  min-height: 100vh;
+}
+
+.profile { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(122, 90, 56, 0.1);
+}
+
+.avatar { 
+  width: 80px; 
+  height: 80px; 
+  border-radius: 50%; 
+  background: #f4efe6; 
+}
+
+.avatar-placeholder { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  font-size: 32px; 
+  color: #7a6a53; 
+}
+
+.name { 
+  margin: 12px 0 8px; 
+  color: #7a6a53; 
+  font-weight: 600; 
+  font-size: 18px;
+}
+
+.user-type {
+  margin-bottom: 16px;
+  color: #8a7a63;
+  font-size: 14px;
+  background: #f4efe6;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+.login-btn {
+  background: #d0532c;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.login-btn:active {
+  background: #b8451f;
+}
+
+.list { 
+  margin-top: 12px; 
+  background: #fff; 
+  border-radius: 12px; 
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(122, 90, 56, 0.1);
+}
+
+.item { 
+  padding: 16px; 
+  border-bottom: .5px solid rgba(0,0,0,.06); 
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.item:last-child { 
+  border-bottom: 0; 
+}
+
+.item-icon {
+  font-size: 18px;
+  margin-right: 12px;
+}
+
+.item-text {
+  flex: 1;
+  font-size: 16px;
+}
+
+.item-arrow {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.login-tip {
+  margin-top: 20px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f4efe6 0%, #f9f5ee 100%);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.tip-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: #7a6a53;
+  margin-bottom: 12px;
+}
+
+.tip-desc {
+  font-size: 14px;
+  color: #8a7a63;
+  margin-bottom: 6px;
+  text-align: left;
+}
 

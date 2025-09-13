@@ -1,0 +1,106 @@
+<!--pages/ai-functions/personalized-learning/index.wxml-->
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="header-title">个性化学习路径</view>
+    <view class="header-right" bindtap="reAnalyze">
+      <text class="refresh-icon">🔄</text>
+    </view>
+  </view>
+
+  <!-- 分析状态 -->
+  <view class="analysis-section" wx:if="{{isAnalyzing}}">
+    <view class="analysis-card">
+      <view class="analysis-icon">🧠</view>
+      <view class="analysis-text">AI正在分析您的学习情况...</view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{analysisProgress}}%;"></view>
+      </view>
+      <view class="progress-text">{{analysisProgress}}%</view>
+    </view>
+  </view>
+
+  <!-- 学习概况 -->
+  <view class="overview-section" wx:if="{{!isAnalyzing}}">
+    <view class="section-title">学习概况</view>
+    <view class="overview-cards">
+      <view class="overview-card">
+        <view class="card-icon">📊</view>
+        <view class="card-title">当前水平</view>
+        <view class="card-value">{{learningData.currentLevel}}</view>
+      </view>
+      <view class="overview-card">
+        <view class="card-icon">🎯</view>
+        <view class="card-title">学习风格</view>
+        <view class="card-value">{{learningData.learningStyle}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学科分析 -->
+  <view class="subjects-section" wx:if="{{!isAnalyzing}}">
+    <view class="section-title">学科分析</view>
+    
+    <view class="subject-group">
+      <view class="group-title">薄弱学科</view>
+      <view class="subject-tags">
+        <view class="tag weak" wx:for="{{learningData.weakSubjects}}" wx:key="*this">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="subject-group">
+      <view class="group-title">优势学科</view>
+      <view class="subject-tags">
+        <view class="tag strong" wx:for="{{learningData.strongSubjects}}" wx:key="*this">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推荐学习计划 -->
+  <view class="plan-section" wx:if="{{!isAnalyzing}}">
+    <view class="section-title">推荐学习计划</view>
+    
+    <view class="plan-list">
+      <view class="plan-item" wx:for="{{learningData.recommendedPlan}}" wx:key="topic">
+        <view class="plan-header">
+          <view class="plan-info">
+            <view class="plan-subject">{{item.subject}}</view>
+            <view class="plan-topic">{{item.topic}}</view>
+            <view class="plan-meta">
+              <text class="difficulty">{{item.difficulty}}</text>
+              <text class="duration">{{item.duration}}</text>
+            </view>
+          </view>
+          <view class="plan-actions">
+            <view class="action-btn start" data-index="{{index}}" bindtap="startLearningPlan">开始</view>
+            <view class="action-btn adjust" data-index="{{index}}" bindtap="adjustPlan">调整</view>
+          </view>
+        </view>
+        
+        <view class="plan-method">
+          <text class="method-label">学习方法：</text>
+          <text class="method-value">{{item.method}}</text>
+        </view>
+        
+        <view class="plan-progress">
+          <view class="progress-info">
+            <text class="progress-label">学习进度</text>
+            <text class="progress-percent">{{item.progress}}%</text>
+          </view>
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{item.progress}}%;"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions" wx:if="{{!isAnalyzing}}">
+    <view class="action-btn secondary" bindtap="viewReport">查看详细报告</view>
+    <view class="action-btn primary" bindtap="reAnalyze">重新分析</view>
+  </view>
+</view>

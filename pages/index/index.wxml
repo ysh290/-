@@ -63,10 +63,10 @@
       <view class="card-title">班级动态</view>
       <view class="card-desc">记录教学路上的点点滴滴，分享教育心得</view>
     </view>
-    <view class="card" bindtap="go" data-url="/pages/syllabus/index">
-      <view class="card-icon">📚</view>
-      <view class="card-title">课程大纲整理</view>
-      <view class="card-desc">按年级科目系统化设计，帮助学生循序渐进掌握知识</view>
+    <view class="card" bindtap="go" data-url="/pages/ai-assistant/index">
+      <view class="card-icon">🤖</view>
+      <view class="card-title">AI智能助手</view>
+      <view class="card-desc">多维度学习分析与智能干预，个性化学习支持</view>
     </view>
     <view class="card" bindtap="go" data-url="/pages/resources/index">
       <view class="card-icon">📁</view>

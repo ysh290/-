@@ -1,6 +1,6 @@
 {
   "compileType": "miniprogram",
-  "libVersion": "trial",
+  "libVersion": "3.9.3",
   "packOptions": {
     "ignore": [],
     "include": []
@@ -8,16 +8,29 @@
   "setting": {
     "coverView": true,
     "es6": true,
-    "postcss": true,
+    "postcss": false,
     "minified": true,
-    "enhance": true,
+    "enhance": false,
     "showShadowRootInWxmlPanel": true,
     "packNpmRelationList": [],
     "babelSetting": {
       "ignore": [],
       "disablePlugins": [],
       "outputPath": ""
-    }
+    },
+    "urlCheck": false,
+    "checkInvalidKey": false,
+    "checkSiteMap": false,
+    "uploadWithSourceMap": false,
+    "compileHotReLoad": false,
+    "useMultiFrameRuntime": false,
+    "useApiHook": false,
+    "useApiHostProcess": false,
+    "disableUseStrict": false,
+    "minifyWXSS": true,
+    "showES6CompileOption": false,
+    "useStaticServer": false,
+    "enableEngineNative": false
   },
   "condition": {},
   "editorSetting": {

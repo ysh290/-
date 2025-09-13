@@ -81,19 +81,11 @@ Page({
     const isLoggedIn = wx.getStorageSync('is_logged_in')
     const userInfo = wx.getStorageSync('user_info')
     
-    if (!isLoggedIn || !userInfo) {
-      wx.showModal({
-        title: '提示',
-        content: '请先登录',
-        showCancel: false,
-        success: () => {
-          wx.navigateTo({ url: '/pages/login/index' })
-        }
-      })
-      return
-    }
-    
-    this.setData({ userType: userInfo ? userInfo.userType : '' })
+    // 设置登录状态和用户类型
+    this.setData({ 
+      isLoggedIn: !!isLoggedIn,
+      userType: userInfo ? userInfo.userType : ''
+    })
   },
 
   // 加载学生信息
